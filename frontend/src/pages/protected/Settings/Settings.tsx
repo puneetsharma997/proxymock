@@ -12,7 +12,7 @@ const Settings = () => {
   const { projectId } = useParams<{projectId: string}>();
 
   // fetch single project data
-  const { data: project } = useProject(projectId);
+  const { data: project, isLoading: isFetchingSettings } = useProject(projectId);
 
   return (
     <div className="settings-page">
@@ -27,8 +27,8 @@ const Settings = () => {
 
         {/* settings card stack*/}
         <div className="settings-cards-stack">
-          <GeneralInformation project={project} />
-          <CORSConfig project={project} />
+          <GeneralInformation project={project} isFetchingSettings={isFetchingSettings} />
+          <CORSConfig project={project} isFetchingSettings={isFetchingSettings} />
           <DangerZone />
         </div>
 

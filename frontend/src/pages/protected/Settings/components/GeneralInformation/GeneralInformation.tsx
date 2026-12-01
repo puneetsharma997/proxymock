@@ -11,10 +11,11 @@ import { useUpdateProject } from "../../../../../api/projects";
 
 interface GeneralInformationProps {
   project?: ProjectType;
+  isFetchingSettings?: boolean;
 }
 
 // General Information component
-const GeneralInformation = memo(({ project }: GeneralInformationProps) => {
+const GeneralInformation = memo(({ project, isFetchingSettings = false }: GeneralInformationProps) => {
   const { projectId } = useParams<{ projectId: string }>();
 
   const [projectName, setProjectName] = useState(project?.name || "");
@@ -58,7 +59,7 @@ const GeneralInformation = memo(({ project }: GeneralInformationProps) => {
             inputType="text"
             value={projectName}
             onChange={(e) => setProjectName(e.target.value)}
-            placeholder="My Project"
+            placeholder={isFetchingSettings ? "Loading..." : "My Project"}
             disabled={isLoading}
           />
         </div>
@@ -71,7 +72,7 @@ const GeneralInformation = memo(({ project }: GeneralInformationProps) => {
             rows={3}
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            placeholder="Describe what this project is about..."
+            placeholder={isFetchingSettings ? "Loading..." : "Describe what this project is about..."}
             disabled={isLoading}
           />
           <span className="helper-text">
@@ -83,7 +84,7 @@ const GeneralInformation = memo(({ project }: GeneralInformationProps) => {
         <div className="field-group">
           <label htmlFor="projectId">Project ID</label>
           <div className="readonly-id-box">
-            <code id="projectId" className="id-text">{project?.projectId || "your_project_id"}</code>
+            <code id="projectId" className="id-text">{isFetchingSettings ? "Loading..." : project?.projectId}</code>
             {project?.projectId && (
               <Button
                 type="text"

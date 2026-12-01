@@ -10,10 +10,11 @@ interface HeaderItem {
 interface CustomHeaderProps {
   headers: HeaderItem[];
   onChange: (field: string, value: HeaderItem[]) => void;
+  isRuleFetching: boolean;
 }
 
 // CustomHeader component
-const CustomHeader = memo(({ headers, onChange }: CustomHeaderProps) => {
+const CustomHeader = memo(({ headers, onChange, isRuleFetching }: CustomHeaderProps) => {
 
   // function to add more headers
   const handleAddHeader = useCallback(() => {
@@ -54,35 +55,39 @@ const CustomHeader = memo(({ headers, onChange }: CustomHeaderProps) => {
       </div>
 
       <div className="headers-list">
-        {headers?.length === 0 ?
-          (<div className="empty-state">No custom headers added yet.</div>)
-          : (
-            headers?.map((header, index) => (
-              <div key={index} className="header-row">
-                <div className="inputs-wrapper">
-                  <Input
-                    placeholder="Key (e.g., Authorization)"
-                    value={header.key}
-                    onChange={(e) => handleHeaderChange(index, "key", e.target.value)}
-                    className="header-input font-mono"
-                  />
-                  <Input
-                    placeholder="Value (e.g., Bearer token)"
-                    value={header.value}
-                    onChange={(e) => handleHeaderChange(index, "value", e.target.value)}
-                    className="header-input font-mono"
+        {
+          isRuleFetching ?
+            (<div className="empty-state">Loading headers...</div>)
+            :
+            headers?.length === 0 ?
+              (<div className="empty-state">No custom headers added yet.</div>)
+              :
+              (headers?.map((header, index) => (
+                <div key={index} className="header-row">
+                  <div className="inputs-wrapper">
+                    <Input
+                      placeholder="Key (e.g., Authorization)"
+                      value={header.key}
+                      onChange={(e) => handleHeaderChange(index, "key", e.target.value)}
+                      className="header-input font-mono"
+                    />
+                    <Input
+                      placeholder="Value (e.g., Bearer token)"
+                      value={header.value}
+                      onChange={(e) => handleHeaderChange(index, "value", e.target.value)}
+                      className="header-input font-mono"
+                    />
+                  </div>
+                  <Button
+                    type="text"
+                    danger
+                    className="delete-btn"
+                    icon={<Trash2 size={16} />}
+                    onClick={() => handleRemoveHeader(index)}
                   />
                 </div>
-                <Button
-                  type="text"
-                  danger
-                  className="delete-btn"
-                  icon={<Trash2 size={16} />}
-                  onClick={() => handleRemoveHeader(index)}
-                />
-              </div>
-            ))
-          )
+              ))
+              )
         }
       </div>
 

@@ -9,10 +9,11 @@ import { useParams } from "react-router-dom";
 
 interface CORSConfigProps {
   project?: ProjectType;
+  isFetchingSettings?: boolean;
 }
 
 // Cors Config component
-const CORSConfig = memo(({ project }: CORSConfigProps) => {
+const CORSConfig = memo(({ project, isFetchingSettings = false }: CORSConfigProps) => {
   const { projectId } = useParams<{ projectId: string }>();
 
   const initialCors = project?.corsOrigins?.join('\n') || "*";
@@ -72,7 +73,7 @@ const CORSConfig = memo(({ project }: CORSConfigProps) => {
             rows={4}
             value={allowedOrigins}
             onChange={(e) => setAllowedOrigins(e.target.value)}
-            placeholder="e.g., http://localhost:3000"
+            placeholder={isFetchingSettings ? "Loading..." : "e.g., http://localhost:3000"}
           />
           <span className="helper-text">
             Use <code className="inline-code">*</code> to allow all origins (not recommended for production).

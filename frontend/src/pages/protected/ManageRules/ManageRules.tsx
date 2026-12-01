@@ -156,19 +156,23 @@ const ManageRules = () => {
               method={formData.method}
               path={formData.path}
               onChange={handleFormChange}
+              isRuleFetching={isRuleFetching}
             />
             <ResponseSetting
               statusCode={formData.statusCode}
               delay={formData.delay}
               onChange={handleFormChange}
+              isRuleFetching={isRuleFetching}
             />
             <ResponseBody
               responseBody={formData.responseBody}
               onChange={handleFormChange}
+              isRuleFetching={isRuleFetching}
             />
             <CustomHeader
               headers={formData.headers}
               onChange={handleFormChange}
+              isRuleFetching={isRuleFetching}
             />
           </div>
 

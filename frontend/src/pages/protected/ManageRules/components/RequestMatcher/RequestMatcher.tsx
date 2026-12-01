@@ -6,10 +6,11 @@ interface RequestMatcherProps {
   method: string;
   path: string;
   onChange: (field: string, value: string) => void;
+  isRuleFetching: boolean;
 }
 
 // RequestMatcher component
-const RequestMatcher = memo(({ method, path, onChange }: RequestMatcherProps) => {
+const RequestMatcher = memo(({ method, path, onChange, isRuleFetching }: RequestMatcherProps) => {
 
   return (
     <div className="request-matcher-section">
@@ -31,8 +32,9 @@ const RequestMatcher = memo(({ method, path, onChange }: RequestMatcherProps) =>
         <Input
           value={path}
           onChange={(e) => onChange("path", e.target.value)}
-          placeholder="Endpoint path (e.g., /api/users/:id)"
+          placeholder={isRuleFetching ? "Loading..." : "Endpoint path (e.g., /api/users/:id)"}
           className="path-input"
+          disabled={isRuleFetching}
         />
       </div>
 

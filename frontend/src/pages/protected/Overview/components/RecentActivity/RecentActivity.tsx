@@ -33,7 +33,7 @@ const RecentActivity = ({ projectId }: RecentActivityProps) => {
         {
           isLoading ?
             <div style={{ display: "flex", justifyContent: "center", alignItems: "center" }}>
-              <Loader loadingText="your activity" />
+              <Loader size="middle" loadingText="your activity" />
             </div>
             :
             recentActivity && recentActivity?.length > 0 ?
