@@ -83,7 +83,7 @@ const GeneralInformation = memo(({ project }: GeneralInformationProps) => {
         <div className="field-group">
           <label htmlFor="projectId">Project ID</label>
           <div className="readonly-id-box">
-            <code id="projectId" className="id-text">{project?.projectId || ""}</code>
+            <code id="projectId" className="id-text">{project?.projectId || "your_project_id"}</code>
             {project?.projectId && (
               <Button
                 type="text"
