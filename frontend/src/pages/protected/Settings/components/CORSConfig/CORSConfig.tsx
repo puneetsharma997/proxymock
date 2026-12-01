@@ -71,9 +71,9 @@ const CORSConfig = memo(({ project, isFetchingSettings = false }: CORSConfigProp
             label="Allowed Origins"
             inputType="textarea"
             rows={4}
-            value={allowedOrigins}
+            value={isFetchingSettings ? "Loading..." :  allowedOrigins}
             onChange={(e) => setAllowedOrigins(e.target.value)}
-            placeholder={isFetchingSettings ? "Loading..." : "e.g., http://localhost:3000"}
+            placeholder="e.g., http://localhost:3000"
           />
           <span className="helper-text">
             Use <code className="inline-code">*</code> to allow all origins (not recommended for production).
