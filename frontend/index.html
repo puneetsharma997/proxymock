@@ -6,6 +6,30 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ProxyMock</title>
+
+  <style>
+    #nl-badge-frame,
+    [id^="nl-badge"],
+    iframe[src*="netlify"] {
+      display: none !important;
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      z-index: -9999 !important;
+    }
+  </style>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const observer = new MutationObserver(() => {
+        const badge = document.getElementById('nl-badge-frame');
+        if (badge) {
+          badge.remove();
+        }
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
+    });
+  </script>
 </head>
 
 <body>
