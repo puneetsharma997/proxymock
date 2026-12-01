@@ -11,6 +11,7 @@ import { useDebounce } from "../../../hooks/useDebounce";
 import SearchBar from "../../../components/common/SearchBar/SearchBar";
 import "./projects.scss";
 import { ScrollObserver } from "../../../components/common/ScrollObserver/ScrollObserver";
+import NoDataAvailable from "../../../components/common/NoDataAvailable/NoDataAvailable";
 
 // Projects list page
 const Projects = () => {
@@ -116,7 +117,13 @@ const Projects = () => {
               <p>Failed to load projects. Please try again later.</p>
               :
               allProjects.length === 0 ?
-                <p>You don't have any projects.</p>
+                <div style={{ gridColumn: "1 / -1", display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", marginTop: "6rem" }}>
+                  <NoDataAvailable
+                  description="You don't have any projects."
+                  imageStyle={{ width: "10rem", height: "10rem"}}
+                  />
+                  <span style={{ color: "#475569", fontSize: "14px", marginTop: "0.5rem"}}>Click on "Create New Project" button to create a project.</span>
+                </div>
                 :
                 <>
                   {/* data mapping */}

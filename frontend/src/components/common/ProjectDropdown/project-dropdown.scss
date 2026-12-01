@@ -36,6 +36,14 @@
 
 // Project dropdown override
 .navbar-project-dropdown {
+  .loader-container {
+    min-height: 10vh !important;
+    gap: 1rem;
+
+    .loading-text {
+      font-size: 0.9rem;
+    }
+  }
   .ant-dropdown-menu {
     background-color: var(--bg-paper) !important;
     border: 1px solid var(--border-color) !important;
