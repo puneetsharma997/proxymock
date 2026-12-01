@@ -1,0 +1,75 @@
+@use "../../../styles/abstracts/variables" as *;
+
+.manage-rule-page {
+  width: 100%;
+  padding: 2rem 2rem;
+  display: flex;
+  justify-content: center;
+
+  .manage-rule-container {
+    width: 100%;
+    max-width: 980px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .manage-rule-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+
+    .back-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: $radius-md;
+      padding: 0.5rem;
+      cursor: pointer;
+
+      &:hover {
+        background-color: var(--bg-hover);
+      }
+
+      .icon {
+        color: var(--text-tertiary);
+      }
+    }
+  }
+
+  .manage-rule-content {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-paper);
+    border-radius: $radius-lg;
+    padding: 1.6rem;
+    margin-top: 2rem;
+    border: 1px solid var(--border-color);
+
+    .form-wrapper {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 1rem;
+      margin-top: 1.5rem;
+
+      .cancel-btn {
+        font-size: 0.85rem;
+        font-weight: 600;
+        padding: 1.2rem 1.5rem;
+      }
+
+      .save-btn {
+        font-size: 0.85rem;
+        font-weight: 600;
+        padding: 1.2rem 1rem;
+      }
+    }
+  }
+
+}

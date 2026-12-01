@@ -1,0 +1,109 @@
+@use "../../../../../styles/abstracts/variables" as *;
+
+.env-snippet-box {
+  background-color: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  box-shadow: $shadow-lg;
+  text-align: left;
+
+  .snippet-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.85rem 1.5rem;
+    background-color: rgba(30, 41, 59, 0.5);
+    border-bottom: 1px solid #334155;
+
+    .window-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+
+      .dot {
+        width: 0.75rem;
+        height: 0.75rem;
+        border-radius: $radius-full;
+
+        &.red {
+          background-color: #ef4444;
+        }
+
+        &.yellow {
+          background-color: #eab308;
+        }
+
+        &.green {
+          background-color: #22c55e;
+        }
+      }
+    }
+
+    .file-name {
+      font-family: $font-mono;
+      font-size: 0.75rem;
+      color: #94a3b8;
+      margin-left: 0.5rem;
+    }
+  }
+
+  .snippet-body {
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+
+    .comment-text {
+      margin: 0;
+      color: #94a3b8;
+      font-size: 0.85rem;
+      font-weight: 400;
+    }
+
+    .code-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      justify-content: space-between;
+
+      .code-text {
+        flex: 1;
+        font-size: 0.92rem;
+        font-family: $font-mono;
+        color: #4ade80;
+        word-break: break-all;
+      }
+
+      .copy-btn {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        background-color: var(--terminal-copy-bg);
+        color: var(--terminal-text);
+        font-size: 0.85rem;
+        font-weight: 500;
+        border: none;
+        border-radius: $radius-md;
+        cursor: pointer;
+        transition: background-color $transition-base;
+        flex-shrink: 0;
+
+        &:hover {
+          background-color: var(--terminal-copy-hover);
+        }
+
+        .text-green {
+          color: #4ade80;
+        }
+
+        .btn-text {
+          @include respond-to(sm) {
+            display: none;
+          }
+        }
+      }
+    }
+  }
+}

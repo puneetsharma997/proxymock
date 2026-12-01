@@ -1,0 +1,40 @@
+@use "../../../../../styles/abstracts/variables" as *;
+
+.ant-btn.live-toggle-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  border-radius: $radius-md;
+  font-size: 0.85rem;
+  font-weight: 500;
+  box-shadow: none;
+
+  @include respond-to(sm) {
+    width: 100%;
+  }
+
+  &.is-live {
+    background-color: var(--live-btn-bg);
+    color: var(--success-text);
+    border: 1px solid color-mix(in srgb, var(--success-text) 30%, transparent);
+
+    &:hover {
+      background-color: var(--live-btn-bg);
+      color: var(--success-text);
+      border: 1px solid color-mix(in srgb, var(--success-text) 30%, transparent);
+    }
+  }
+
+  &.is-paused {
+    background-color: var(--border-color) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-color) !important;
+
+    &:hover {
+      background-color: var(--border-color) !important;
+      color: var(--text-primary) !important;
+      border-color: var(--border-color) !important;
+    }
+  }
+}

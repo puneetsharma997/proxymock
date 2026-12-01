@@ -1,0 +1,23 @@
+.protected-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-default);
+
+  .protected-layout-body {
+    display: flex;
+    flex: 1;
+    height: calc(100vh - 64px);
+    max-height: calc(100vh - 64px);
+    overflow: hidden;
+  }
+
+  .protected-main-content {
+    flex: 1;
+    overflow-y: auto;
+
+    &.full-width {
+      width: 100%;
+    }
+  }
+}

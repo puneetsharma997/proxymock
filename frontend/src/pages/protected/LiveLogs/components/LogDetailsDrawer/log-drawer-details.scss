@@ -1,0 +1,241 @@
+@use "../../../../../styles/abstracts/variables" as *;
+
+.logs-drawer {
+  .ant-drawer-content-wrapper {
+    box-shadow: none !important;
+  }
+
+  .ant-drawer-mask {
+    background-color: rgba(15, 23, 42, 0.4) !important;
+    backdrop-filter: blur(2px) !important;
+    -webkit-backdrop-filter: blur(2px) !important;
+    transition: opacity 0.3s ease !important;
+  }
+}
+
+.log-details-drawer {
+  .ant-drawer-header {
+    background-color: var(--bg-public-alt);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1.5rem 1.5rem;
+
+    .ant-drawer-close {
+      color: var(--text-secondary);
+
+      &:hover {
+        color: var(--text-primary);
+        background-color: var(--bg-hover);
+      }
+    }
+  }
+
+  .ant-drawer-body {
+    background-color: var(--bg-public-base);
+    padding: 1.7rem 1.5rem;
+  }
+
+  // custom header style
+  .drawer-custom-title {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    .title-path {
+      font-family: $font-landing;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      word-break: break-all;
+      margin-top: -0.3rem;
+    }
+  }
+
+  // content style
+  .drawer-content-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+
+    .info-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+
+      @include respond-to(sm) {
+        grid-template-columns: 1fr;
+      }
+
+      // info cards style
+      .info-card {
+        background-color: var(--bg-public-alt);
+        border: 1px solid var(--border-color);
+        border-radius: $radius-lg;
+        padding: 1.25rem;
+        transition: all var(--transition-fast);
+        display: flex;
+        flex-direction: column;
+
+        &:hover {
+          border-color: color-mix(in srgb, var(--text-secondary) 30%, transparent);
+          box-shadow: 0 2px 8px color-mix(in srgb, var(--text-primary) 5%, transparent);
+        }
+
+        .card-header {
+          display: flex;
+          align-items: center;
+          gap: 0.6rem;
+          margin-bottom: 1rem;
+
+          .icon-box {
+            padding: 0.45rem;
+            border-radius: $radius-md;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          }
+
+          .card-label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-tertiary);
+          }
+        }
+
+        .card-value {
+          font-size: 1.5rem;
+          font-weight: 700;
+          font-family: $font-landing-mono;
+          letter-spacing: -0.025em;
+          line-height: 1.2;
+        }
+
+        .card-subtitle {
+          margin-top: 0.5rem;
+          font-size: 0.75rem;
+          font-family: $font-landing-mono;
+          color: var(--text-tertiary);
+        }
+
+        // --- Card Variants ---
+        &.status-error {
+          .icon-box {
+            background-color: color-mix(in srgb, var(--error-text) 15%, transparent);
+            color: var(--error-text);
+          }
+
+          .card-value {
+            color: var(--error-text);
+          }
+        }
+
+        &.status-success {
+          .icon-box {
+            background-color: color-mix(in srgb, var(--success-text) 15%, transparent);
+            color: var(--success-text);
+          }
+
+          .card-value {
+            color: var(--success-text);
+          }
+        }
+
+        &.latency-card {
+          .icon-box {
+            background-color: color-mix(in srgb, #6366f1 15%, transparent);
+            color: #6366f1;
+          }
+
+          .card-value {
+            color: var(--text-primary);
+          }
+
+          .ms-text {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-tertiary);
+            margin-left: 0.2rem;
+          }
+        }
+
+        &.timestamp-card {
+          .icon-box {
+            background-color: var(--border-color);
+            color: var(--text-secondary);
+          }
+
+          .card-value {
+            color: var(--text-primary);
+          }
+        }
+      }
+    }
+
+    // data section (headers, body, response)
+    .data-sections {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+
+      .data-section {
+        .section-heading {
+          font-size: 0.8rem;
+          font-weight: 600;
+          color: var(--text-secondary);
+          text-transform: uppercase;
+          letter-spacing: 0.05rem;
+          margin-bottom: 0.5rem;
+        }
+
+        // shared code block style
+        .code-block {
+          background-color: var(--terminal-copy-bg);
+          border: 1px solid var(--border-color);
+          border-radius: $radius-md;
+          padding: 1rem;
+          font-family: $font-landing-mono;
+          font-size: 0.85rem;
+          overflow-x: auto;
+          margin: 0;
+        }
+
+        .headers-block {
+          display: flex;
+          flex-direction: column;
+          gap: 0.4rem;
+
+          .header-row {
+            display: flex;
+
+            .header-key {
+              color: var(--terminal-text);
+              width: 140px;
+              flex-shrink: 0;
+            }
+
+            .header-value {
+              color: #4ade80;
+              word-break: break-all;
+              letter-spacing: 0.02rem;
+            }
+
+            @include respond-to(sm) {
+              flex-direction: column;
+
+              .header-key {
+                width: 100%;
+              }
+            }
+          }
+        }
+
+        .json-block {
+          color: #4ade80;
+          white-space: pre-wrap;
+          letter-spacing: 0.02rem;
+        }
+      }
+    }
+  }
+}

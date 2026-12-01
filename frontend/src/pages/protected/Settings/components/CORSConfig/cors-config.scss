@@ -1,0 +1,78 @@
+@use "../../../../../styles/abstracts/variables" as *;
+
+.cors-config-card {
+  background-color: var(--bg-paper);
+  border: 1px solid var(--border-color);
+  border-radius: $radius-xl;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  .card-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+
+      .cors-icon {
+        color: var(--primary-text);
+        margin-bottom: 0.06rem;
+      }
+
+      h2 {
+        margin: 0;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+    }
+
+    p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--text-tertiary);
+    }
+  }
+
+  .card-body {
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+
+      .helper-text {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        margin-top: 0.2rem;
+
+        .inline-code {
+          background-color: var(--bg-hover);
+          border: 1px solid var(--border-color);
+          padding: 0.1rem 0.35rem;
+          border-radius: $radius-sm;
+          font-family: $font-mono;
+          font-size: 0.72rem;
+          color: var(--text-secondary);
+        }
+      }
+    }
+  }
+
+  .card-footer {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: flex-end;
+
+    .update-cors-btn {
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 1.2rem 1rem;
+    }
+  }
+}

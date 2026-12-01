@@ -1,0 +1,43 @@
+@use "../../styles/abstracts/variables" as *;
+
+.auth-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-default);
+  color: var(--text-primary);
+  position: relative;
+
+  .auth-top-nav {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 1.5rem 3rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    z-index: 10;
+
+    .back-link {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color $transition-fast;
+
+      &:hover {
+        color: var(--primary-text);
+      }
+    }
+  }
+
+  .auth-main-content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+}

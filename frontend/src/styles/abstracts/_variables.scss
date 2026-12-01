@@ -1,0 +1,95 @@
+// BREAKPOINTS (Tailwind-aligned)
+$xsm: 360px;
+$sm: 640px; // Mobile landscape / Large phones
+$md: 768px; // Tablets
+$lg: 1024px; // Small laptops / Desktops
+$xl: 1280px; // Large desktops
+$xxl: 1536px; // Extra large screens
+
+// Responsive Mixin for clean code
+@mixin respond-to($breakpoint) {
+   @if $breakpoint ==xsm {
+      @media (max-width: #{$xsm}) {
+         @content;
+      }
+   }
+
+   @else if $breakpoint ==sm {
+      @media (max-width: #{$sm}) {
+         @content;
+      }
+   }
+
+   @else if $breakpoint ==md {
+      @media (max-width: #{$md}) {
+         @content;
+      }
+   }
+
+   @else if $breakpoint ==lg {
+      @media (max-width: #{$lg}) {
+         @content;
+      }
+   }
+
+   @else if $breakpoint ==xl {
+      @media (max-width: #{$xl}) {
+         @content;
+      }
+   }
+
+   @else if $breakpoint ==xxl {
+      @media (min-width: #{$xxl}) {
+         @content;
+      }
+   }
+}
+
+
+// FONT FAMILY (Modern Developer Stack)
+$font-primary: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+$font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+$font-landing: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+$font-landing-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+
+// BORDER RADIUS (Ant Design / Tailwind aligned)
+$radius-sm: 4px; // Small badges, tags
+$radius-md: 8px; // Inputs, buttons, small cards (rounded-lg)
+$radius-lg: 12px; // Standard cards, table containers (rounded-xl)
+$radius-xl: 16px; // Large containers, modals (rounded-2xl)
+$radius-full: 9999px; // Pills, avatars, toggle switches
+
+
+// TRANSITIONS (Snappy & Smooth)
+$transition-fast: 150ms ease-in-out; // Hover states, tooltips
+$transition-base: 200ms ease-in-out; // Buttons, links, input focus
+$transition-slow: 300ms ease-in-out; // Modals, dropdowns, sidebar drawer
+
+
+// SHADOWS (Subtle & Modern - Exact Tailwind Mappings)
+$shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+$shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+$shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+$shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+// Effect 1: Hover Glow for Form Buttons (Tailwind: hover:shadow-lg hover:shadow-indigo-500/25)
+$shadow-hover-glow: 0 10px 15px -3px rgba(79, 70, 229, 0.25), 0 4px 6px -4px rgba(79, 70, 229, 0.25);
+
+// Effect 2: Action Buttons / New Endpoint (Tailwind: shadow-lg shadow-indigo-500/20)
+$shadow-primary: 0 10px 15px -3px rgba(79, 70, 229, 0.20), 0 4px 6px -4px rgba(79, 70, 229, 0.20);
+
+// Danger Colored Shadow (Tailwind: shadow-lg shadow-red-500/20)
+$shadow-danger: 0 10px 15px -3px rgba(225, 29, 72, 0.20), 0 4px 6px -4px rgba(225, 29, 72, 0.20);
+
+
+// Z-INDEX MANAGEMENT (Crucial for Modals/Sidebars)
+$z-dropdown: 1000;
+$z-sticky: 1020; // Topbar, sticky headers
+$z-fixed: 1030; // Fixed elements
+$z-modal-backdrop: 1040; // Modal dark overlays
+$z-modal: 1050; // Modal container
+$z-popover: 1060; // Ant Design Popovers
+$z-tooltip: 1070; // Tooltips
+$z-toast: 1080; // Global notifications

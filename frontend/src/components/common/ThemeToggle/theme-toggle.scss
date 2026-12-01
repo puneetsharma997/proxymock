@@ -1,0 +1,15 @@
+@use "../../../styles/abstracts/variables" as *;
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0.5rem 0.5rem;
+  border-radius: 0.5rem;
+  margin: 0rem -0.5rem;
+  transition: $transition-base;
+  &:hover {
+    background-color: var(--bg-hover);
+  }
+}

@@ -1,0 +1,32 @@
+@use "../../../../../styles/abstracts/variables" as *;
+
+.logs-table-wrapper {
+  background-color: var(--bg-paper);
+  border: 1px solid var(--border-color);
+  border-radius: $radius-lg;
+  overflow: hidden;
+
+  .path-text {
+    font-family: $font-landing-mono;
+    color: var(--text-primary);
+    font-size: 0.96rem;
+  }
+
+  .duration-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--text-tertiary);
+
+    .clock-icon {
+      margin-bottom: 0.1rem;
+      color: var(--primary-text);
+    }
+  }
+
+  .received-at-info {
+    font-size: 0.9rem;
+    color: var(--text-tertiary);
+  }
+}

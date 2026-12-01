@@ -1,0 +1,80 @@
+@use "../../../styles/abstracts/variables" as *;
+
+.json-editor-container {
+  display: flex;
+  flex-direction: column;
+  border-radius: $radius-md;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+
+  .editor-header {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    background-color: var(--bg-hover);
+    border-bottom: 1px solid var(--border-input);
+
+    .file-name {
+      font-family: $font-landing-mono;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+  }
+
+  /* codemirror overrides */
+  .custom-codemirror {
+    .cm-editor {
+      background-color: var(--bg-default);
+      color: var(--text-primary);
+    }
+
+    // blinking cursor style
+    .cm-cursor,
+    .cm-dropCursor {
+      border-left-color: var(--blinking-cursor) !important;
+      border-left-width: 2px !important;
+    }
+
+    .cm-content {
+      color: var(--text-primary) !important;
+    }
+
+    /* scrollbar style */
+    .cm-scroller {
+      font-family: $font-landing-mono, monospace !important;
+      font-size: 1rem;
+      line-height: 1.6;
+
+      &::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+
+      &::-webkit-scrollbar-track {
+        background: var(--bg-paper);
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background: var(--border-input);
+        border-radius: 4px;
+
+        &:hover {
+          background: var(--text-disabled);
+        }
+      }
+    }
+
+    /* gutter styles */
+    .cm-gutters {
+      background-color: var(--bg-default);
+      color: var(--text-muted);
+      border-right: 1px solid var(--border-color);
+    }
+
+    /* active line highlight color */
+    .cm-activeLine,
+    .cm-activeLineGutter {
+      background-color: var(--highlight-bg);
+    }
+  }
+}

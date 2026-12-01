@@ -1,0 +1,97 @@
+@use "../../../../../styles/abstracts/variables" as *;
+
+.general-info-card {
+  background-color: var(--bg-paper);
+  border: 1px solid var(--border-color);
+  border-radius: $radius-xl;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  .card-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+
+    h2 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--text-tertiary);
+    }
+  }
+
+  .card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+
+      label {
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: var(--text-primary);
+      }
+
+      .helper-text {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        margin-top: 0.2rem;
+      }
+
+      // read only id container
+      .readonly-id-box {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background-color: var(--bg-default);
+        border: 1px solid var(--border-input);
+        border-radius: $radius-md;
+        padding: 0.4rem 0.5rem 0.4rem 0.75rem;
+        cursor: not-allowed;
+
+        .id-text {
+          font-family: $font-mono;
+          font-size: 0.85rem;
+          color: var(--text-tertiary);
+        }
+
+        .copy-id-btn {
+          color: var(--text-muted);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          &:hover {
+            color: var(--text-primary);
+            background-color: var(--bg-hover);
+          }
+        }
+      }
+    }
+  }
+
+  .card-footer {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: flex-end;
+
+    .save-btn {
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 1.2rem 1rem;
+    }
+  }
+}

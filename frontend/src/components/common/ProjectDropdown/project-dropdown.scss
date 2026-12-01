@@ -1,0 +1,82 @@
+@use "../../../styles/abstracts/variables" as *;
+
+.project-switcher-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.75rem;
+  background-color: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: $radius-md;
+  cursor: pointer;
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background-color $transition-fast, border-color $transition-fast;
+
+  &:hover {
+    background-color: var(--bg-hover);
+  }
+
+  .project-name-text {
+    max-width: 140px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    @include respond-to(sm) {
+      max-width: 90px;
+    }
+  }
+
+  .switcher-icon {
+    color: var(--text-muted);
+  }
+}
+
+// Project dropdown override
+.navbar-project-dropdown {
+  .ant-dropdown-menu {
+    background-color: var(--bg-paper) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: $radius-md !important;
+    box-shadow: $shadow-xl !important;
+    padding: 0.5rem 0 !important;
+    min-width: 200px;
+
+    .switcher-group-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .ant-dropdown-menu-item {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      padding: 0.5rem 1rem;
+      border-radius: $radius-sm !important;
+
+      &:hover {
+        background-color: var(--bg-hover) !important;
+        color: var(--text-primary) !important;
+      }
+    }
+
+    .ant-dropdown-menu-item-divider {
+      background-color: var(--border-color) !important;
+      margin: 0.25rem 0;
+    }
+
+    .switcher-back-link {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--primary-text);
+      text-decoration: none;
+
+      &:hover {
+        color: var(--primary-hover);
+      }
+    }
+  }
+}

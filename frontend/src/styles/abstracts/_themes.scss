@@ -1,0 +1,140 @@
+// LIGHT MODE (Default)
+:root {
+  // Backgrounds (slate-50, white, slate-100)
+  --bg-default: #f8fafc; // Faded light blue
+  --bg-paper: #ffffff; // Pure white
+  --bg-hover: #f1f5f9;
+  --bg-input: #f8fafc;
+
+  --bg-public-base: #ffffff; // Pure white
+  --bg-public-alt: #f8fafc; // Faded light blue
+
+  --bg-landing: #f8fafc;
+
+  // Primary Brand (indigo)
+  --primary-bg: #4f46e5; // indigo-600 (Main buttons, avatars)
+  --primary-hover: #4338ca; // indigo-700
+  --primary-active: #3730a3; // indigo-800
+  --primary-text: #4f46e5; // indigo-600 (Links, active states)
+  --bg-hover-primary: #eef2ff; // indigo-50 (Active sidebar item bg)
+
+  --primary-icon-bg: #e0e7ff;
+
+  // Typography (slate)
+  --text-primary: #0f172a; // slate-900 (Headings, bold titles)
+  --text-secondary: #334155; // slate-700 (Buttons, form labels, cancel)
+  --text-tertiary: #475569; // slate-600 (Subheadings, body text)
+  --text-muted: #94a3b8; // slate-400 (Placeholders, inactive icons)
+  --text-disabled: #64748b; // slate-500
+
+  // Borders & Dividers (slate-200, slate-300)
+  --border-color: #e2e8f0; // slate-200 (Containers, dividers)
+  --border-input: #cbd5e1; // slate-300 (Input and form element borders)
+
+  // Status Colors (green, rose, amber, violet)
+  --success-text: #15803d; // green-700 (200 OK, GET Method)
+  --success-text-secondary: #059669;
+  --success-bg: #dcfce7; // green-100
+  // --warning-text: #faad14; // amber-800
+  // --warning-bg: #fef3c7; // amber-100 (Warning banner bg)
+  --info-text: #7c3aed; // violet-600
+  --info-bg: #ede9fe; // violet-100
+
+  --warning-bg: #fffbeb; // amber-50
+  --warning-border: #fde68a; // amber-200
+  --warning-text: #92400e; // amber-800
+  --warning-icon: #d97706;
+
+  --error-text: #dc2626; // red-600 (Heading text)
+  --error-btn-bg: #dc2626; // red-600 (Delete button bg)
+  --error-hover: #b91c1c; // red-700 (Delete button hover)
+  --error-disabled: #f87171; // red-400 (Delete button disabled)
+  --error-bg: #ffe4e6; // rose-100
+  --error-bg-faded: #fef2f2; // red-50 (Inner danger box bg)
+  --error-border: #fecaca; // red-200 (Outer danger card border)
+  --error-border-subtle: #fee2e2; // red-100 (Inner danger box border)
+  --error-shadow: rgba(239, 68, 68, 0.2); // red-500/20 (Button shadow)
+
+  --active-error-icon: #fecdd3;
+  --active-error-icon-text: #be123c;
+  --active-error-border: #fecaca;
+
+  --terminal-text: #e2e8f0;
+  --terminal-copy-bg: #1e293b;
+  --terminal-copy-hover: #334155;
+
+  // json editor styles
+  --blinking-cursor: #7c3aed;
+  --highlight-bg: #eef2ff;
+
+  --live-btn-bg: #ecfdf5;
+}
+
+
+// DARK MODE
+:root[data-theme="dark"] {
+  // Backgrounds (slate-950, slate-900, slate-800)
+  --bg-default: #020617; // Dark blue
+  --bg-paper: #0f172a; // Less Dark
+  --bg-hover: #1e293b;
+  --bg-input: #020617;
+
+  --bg-public-base: #020617; // Dark blue
+  --bg-public-alt: #0f172a; // Less Dark
+
+  --bg-landing: #0F172A80;
+
+  // Primary Brand (indigo)
+  --primary-bg: #4f46e5; // indigo-600 (Main buttons stay saturated)
+  --primary-hover: #4338ca; // indigo-700
+  --primary-active: #3730a3; // indigo-800
+  --primary-text: #818cf8; // indigo-400 (Readable links, active state on dark)
+  --primary-text-hover: #a5b4fc; // indigo-300
+  --bg-hover-primary: rgba(49, 46, 129, 0.2); // indigo-900/20 (Active sidebar bg)
+
+  --primary-icon-bg: rgba(49, 46, 129, 0.3);
+
+  // Typography (slate)
+  --text-primary: #ffffff; // white / slate-50 (Headings, titles)
+  --text-secondary: #cbd5e1; // slate-300 (Buttons, form labels, cancel text)
+  --text-tertiary: #94a3b8; // slate-400 (Subheadings, body text)
+  --text-muted: #64748b; // slate-500 (Placeholders, inactive icons)
+  --text-disabled: #475569; // slate-600
+
+  // Borders & Dividers (slate-800, slate-700)
+  --border-color: #1e293b; // slate-800 (Containers, dividers)
+  --border-input: #334155; // slate-700 (Input and form element borders)
+
+  // Status Colors (green, rose, amber, violet)
+  --success-text: #4ade80; // green-400
+  --success-bg: rgba(20, 83, 45, 0.3); // green-900/30
+  // --warning-text: #fcd34d; // amber-300
+  // --warning-bg: rgba(120, 53, 15, 0.2); // amber-900/20
+  --info-text: #a78bfa; // violet-400
+  --info-bg: rgba(109, 40, 217, 0.2); // violet-900/20
+
+  --warning-bg: rgba(120, 53, 15, 0.2); // amber-900/20
+  --warning-border: #92400e; // amber-800
+  --warning-text: #fcd34d; // amber-300
+  --warning-icon: #fbbf24;
+
+  --error-text: #f87171; // red-400 (Heading text in dark mode)
+  --error-btn-bg: #dc2626; // red-600 (Delete button stays solid red-600)
+  --error-hover: #b91c1c; // red-700 (Delete button hover)
+  --error-disabled: #f87171; // red-400 (Delete button disabled)
+  --error-bg: rgba(136, 19, 55, 0.2); // rose-900/20
+  --error-bg-faded: rgba(127, 29, 29, 0.1); // red-900/10 (Inner danger box bg)
+  --error-border: rgba(127, 29, 29, 0.5); // red-900/50 (Outer danger card border)
+  --error-border-subtle: rgba(127, 29, 29, 0.3); // red-900/30 (Inner danger box border)
+  --error-shadow: rgba(239, 68, 68, 0.2); // red-500/20 (Button shadow)
+
+  --active-error-icon: #9f1239;
+  --active-error-icon-text: #fda4af;
+  --active-error-border: #991b1b;
+
+  // json editor styles
+  --blinking-cursor: #4ade80;
+  --highlight-bg: #1e293b;
+
+  --live-btn-bg: #064e3b33;
+}

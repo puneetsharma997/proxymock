@@ -1,0 +1,63 @@
+@use "../../../styles/abstracts/variables" as *;
+
+// shared mixin for text and badge colors
+@mixin indicator-theme($text-color, $badge-bg, $badge-text) {
+  &.variant-text {
+    color: $text-color;
+  }
+
+  &.variant-badge {
+    background-color: $badge-bg;
+    color: $badge-text;
+  }
+}
+
+// common style for http status code and http method
+.http-indicator {
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  // base badge styles
+  &.variant-badge {
+    padding: 0.25rem 0.6rem;
+    border-radius: $radius-md;
+    font-size: 0.75rem;
+    min-width: 2.8rem;
+  }
+
+  // base text styles
+  &.variant-text {
+    font-size: 0.9rem;
+    margin-right: 0.35rem;
+    font-weight: 600;
+  }
+
+  &.is-status-code.variant-badge {
+    border-radius: $radius-full;
+    min-width: 2.8rem;
+    font-size: 0.7rem;
+    font-weight: 600
+  }
+
+  &.status-success,
+  &.method-success {
+    @include indicator-theme(var(--success-text-secondary), var(--success-bg), var(--success-text));
+  }
+
+  &.status-warning,
+  &.method-warning {
+    @include indicator-theme(var(--warning-icon), var(--warning-bg), var(--warning-text));
+  }
+
+  &.status-error,
+  &.method-error {
+    @include indicator-theme(var(--error-text), var(--error-bg-faded), var(--error-text));
+  }
+
+  &.status-default,
+  &.method-default {
+    @include indicator-theme(var(--text-secondary), var(--bg-hover), var(--text-secondary));
+  }
+}

@@ -1,0 +1,109 @@
+@use "../../../../../styles/abstracts/variables" as *;
+
+.response-setting-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--border-color);
+
+  .section-title {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    letter-spacing: 0.03rem;
+    margin: 0;
+  }
+
+  .settings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+
+    @include respond-to(sm) {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .setting-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+
+      .setting-label {
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: var(--text-secondary);
+
+        &.delay-label {
+          display: flex;
+          align-items: center;
+          gap: 0.3rem;
+        }
+
+        .delay-value {
+          color: var(--primary-bg);
+          font-weight: 700;
+        }
+      }
+
+      .status-input {
+        height: 2.5rem;
+        background-color: var(--bg-default);
+        color: var(--text-primary);
+        font-size: 0.9rem;
+
+        &:hover,
+        &:focus {
+          border-color: var(--primary-bg);
+        }
+      }
+
+      .slider-wrapper {
+        display: flex;
+        flex-direction: column;
+
+        .custom-slider {
+          margin: 0.5rem 0;
+
+          .ant-slider-rail {
+            background-color: var(--border-input);
+            height: 6px;
+            border-radius: 15px;
+          }
+
+          .ant-slider-track {
+            background-color: var(--primary-bg);
+            height: 6px;
+            border-radius: 15px;
+          }
+
+          .ant-slider-handle {
+            width: 15px;
+            height: 15px;
+            margin-top: -2px;
+
+            &::after {
+              box-shadow: 0 0 0 2px var(--primary-bg);
+              width: 15px;
+              height: 15px;
+            }
+
+            &:hover::after,
+            &:active::after,
+            &:focus::after {
+              box-shadow: 0 0 0 4px var(--primary-bg);
+            }
+          }
+        }
+
+        .slider-marks {
+          display: flex;
+          justify-content: space-between;
+          font-size: 0.75rem;
+          color: var(--text-disabled);
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,103 @@
+@use "../../../../../styles/abstracts/variables" as *;
+
+.new-project-modal {
+  .ant-modal-content {
+    padding: 0;
+    border: 1px solid var(--border-color);
+  }
+
+  .ant-modal-header {
+    margin: 0;
+    padding: 1.24rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ant-modal-body {
+    padding: 1rem;
+  }
+
+  .ant-modal-footer {
+    margin: 0;
+    padding: 1rem 1rem;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .ant-modal-close {
+    top: 1.5rem;
+    inset-inline-end: 1.5rem;
+    color: var(--text-muted);
+
+    &:hover {
+      color: var(--text-primary);
+      background-color: var(--bg-hover);
+    }
+  }
+
+  .new-project-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    .header-icon {
+      width: 2.6rem;
+      height: 2.6rem;
+      background-color: var(--bg-hover-primary);
+      color: var(--primary-text);
+      border-radius: $radius-md;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .header-text {
+      display: flex;
+      flex-direction: column;
+      h2 {
+        margin: 0 0 0 0;
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+
+      p {
+        margin: 0;
+        font-size: 0.72rem;
+        font-weight: 400;
+        color: var(--text-tertiary);
+      }
+    }
+  }
+
+  .new-project-form {
+    padding: 0.5rem 0rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+  }
+
+  .new-project-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1rem;
+    padding-top: 0.2rem;
+
+    .cancel-btn {
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 1.2rem 1.5rem;
+    }
+
+    .create-btn {
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 1.2rem 1.2rem;
+    }
+  }
+}

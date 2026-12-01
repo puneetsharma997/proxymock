@@ -1,0 +1,100 @@
+@use "../../../../../styles/abstracts/variables" as *;
+
+.danger-zone-card {
+  background-color: var(--bg-paper);
+  border: 1px solid var(--error-border);
+  border-radius: $radius-xl;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+
+  .card-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+
+      .danger-icon {
+        color: var(--error-text);
+        margin-bottom: 0.06rem;
+      }
+
+      h2 {
+        margin: 0;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--error-text);
+      }
+    }
+
+    p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--text-tertiary);
+    }
+  }
+
+  .danger-action-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.15rem 1.25rem;
+    background-color: var(--error-bg-faded);
+    border: 1px solid var(--error-border-subtle);
+    border-radius: $radius-md;
+
+    @include respond-to(sm) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .action-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+
+      h3 {
+        margin: 0;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+
+      p {
+        margin: 0;
+        font-size: 0.7rem;
+        color: var(--text-secondary);
+        line-height: 1.45;
+      }
+    }
+
+    .delete-project-btn {
+      flex-shrink: 0;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 1.2rem 1rem;
+      background-color: var(--error-btn-bg);
+      box-shadow: 0 10px 15px -3px var(--error-shadow);
+
+      &:hover {
+        background-color: var(--error-hover) !important;
+      }
+
+      &:disabled {
+        background-color: var(--error-disabled);
+      }
+
+      @include respond-to(sm) {
+        width: 100%;
+        padding: 1rem 1rem;
+      }
+    }
+  }
+}

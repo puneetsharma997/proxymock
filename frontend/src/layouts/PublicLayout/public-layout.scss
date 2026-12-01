@@ -1,0 +1,38 @@
+@use "../../styles/abstracts/variables" as *;
+
+.public-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-public-base);
+  color: var(--text-primary);
+  transition: background-color $transition-fast;
+
+  .public-main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .public-footer {
+    padding: 2.5rem 2rem;
+    text-align: center;
+    border-top: 1px solid var(--border-color);
+    background-color: transparent;
+
+    p {
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      font-weight: 400;
+      margin: 0;
+
+      @include respond-to(md) {
+        font-size: 0.75rem;
+      }
+
+      @include respond-to(sm) {
+        font-size: 0.7rem;
+      }
+    }
+  }
+}

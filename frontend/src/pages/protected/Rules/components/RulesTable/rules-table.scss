@@ -1,0 +1,38 @@
+@use "../../../../../styles/abstracts/variables" as *;
+
+.rules-table-wrapper {
+  background-color: var(--bg-paper);
+  border: 1px solid var(--border-color);
+  border-radius: $radius-lg;
+  overflow: hidden;
+
+  .path-text {
+    font-family: $font-landing-mono;
+    color: var(--text-primary);
+    font-size: 0.96rem;
+  }
+
+  .delay-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--text-tertiary);
+
+    .clock-icon {
+      margin-bottom: 0.1rem;
+      color: var(--primary-text);
+    }
+  }
+
+  .action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.4rem;
+    border: none;
+    background: transparent;
+    color: var(--error-text);
+    cursor: pointer;
+  }
+}

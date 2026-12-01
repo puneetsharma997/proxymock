@@ -1,0 +1,51 @@
+@use "../../../styles/abstracts/variables" as *;
+
+.custom-input {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  .custom-antd-textarea {
+    padding: 0.6rem 0.75rem;
+    resize: none;
+    background-color: var(--bg-default);
+
+    &::placeholder {
+      color: var(--text-muted);
+    }
+  }
+
+  // ant design input overrides
+  .custom-antd-input {
+    padding: 0.6rem 0.75rem;
+    background-color: var(--bg-default);
+
+    &::placeholder {
+      color: var(--text-muted);
+    }
+
+    .ant-input-prefix {
+      margin-right: 0.5rem;
+
+      .input-icon {
+        color: var(--text-muted);
+      }
+    }
+
+    .ant-input-suffix {
+      .ant-input-password-icon {
+        color: var(--text-muted);
+
+        &:hover {
+          color: var(--text-secondary);
+        }
+      }
+    }
+  }
+}

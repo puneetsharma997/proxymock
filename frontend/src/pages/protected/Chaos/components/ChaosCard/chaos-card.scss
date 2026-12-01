@@ -1,0 +1,98 @@
+@use "../../../../../styles/abstracts/variables" as *;
+
+.chaos-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem;
+  background-color: var(--bg-paper);
+  border: 1px solid var(--border-color);
+  border-radius: $radius-lg;
+  transition: all $transition-base;
+
+  @include respond-to(sm) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  &.active {
+    background-color: var(--error-bg-faded);
+    border-color: var(--active-error-border);
+
+    .card-left .card-icon-wrapper {
+      background-color: var(--active-error-icon);
+      color: var(--active-error-icon-text);
+    }
+  }
+
+  .card-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+
+    .card-icon-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.36rem;
+      height: 2.36rem;
+      background-color: var(--bg-hover);
+      color: var(--text-muted);
+      border-radius: $radius-md;
+      flex-shrink: 0;
+      transition: all $transition-base;
+    }
+
+    .card-content {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+
+      h3 {
+        margin: 0;
+        font-size: 1.05rem;
+        font-weight: 500;
+        color: var(--text-primary);
+      }
+
+      p {
+        margin: 0;
+        font-size: 0.82rem;
+        color: var(--text-tertiary);
+        line-height: 1.5;
+
+        strong {
+          font-weight: 700;
+          color: var(--text-secondary);
+        }
+
+        .inline-code {
+          background-color: var(--bg-hover);
+          border: 1px solid var(--border-color);
+          padding: 0.1rem 0.35rem;
+          border-radius: $radius-sm;
+          font-family: $font-mono;
+          font-size: 0.75rem;
+          color: var(--text-secondary);
+        }
+      }
+    }
+  }
+
+  .card-right {
+    flex-shrink: 0;
+
+    @include respond-to(sm) {
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .custom-chaos-switch {
+      &.ant-switch-checked {
+        background-color: var(--error-btn-bg) !important;
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+@use "../../../styles/abstracts/variables" as *;
+
+.method-filter-container {
+  display: flex;
+  align-items: center;
+  width: 14rem;
+
+  .filter-box {
+    display: flex;
+    align-items: center;
+    background-color: var(--bg-paper);
+    border: 1px solid var(--border-input);
+    border-radius: $radius-md;
+    padding-left: 1rem;
+    width: 10rem;
+    height: 2.7rem;
+    transition: border-color $transition-fast;
+    width: 100%;
+
+    @include respond-to(sm) {
+      width: 100%;
+    }
+
+    &:hover {
+      border-color: var(--primary-bg);
+    }
+
+    .filter-icon-wrapper {
+      display: flex;
+      align-items: center;
+      color: var(--text-secondary);
+    }
+
+    .method-select {
+      flex: 1;
+      outline: none !important;
+    }
+  }
+}

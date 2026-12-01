@@ -1,0 +1,30 @@
+@use "../../../styles/abstracts/variables" as *;
+
+.auth-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  .auth-icon {
+    background-color: var(--primary-bg);
+    padding: 0.75rem;
+    border-radius: $radius-md;
+    margin-bottom: 1.5rem;
+    display: inline-flex;
+    box-shadow: $shadow-primary;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin: 0 0 0rem 0;
+  }
+
+  p {
+    color: var(--text-tertiary);
+    font-size: 0.9rem;
+    margin: 0;
+  }
+}

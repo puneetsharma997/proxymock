@@ -1,0 +1,30 @@
+@use "../../../styles/abstracts/variables" as *;
+
+.overview-page {
+  width: 100%;
+  padding: 2rem 2rem;
+  display: flex;
+  justify-content: center;
+
+  .overview-container {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+
+    .overview-cards-stack {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+
+      @include respond-to(md) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      @include respond-to(sm) {
+        grid-template-columns: repeat(1, 1fr);
+      }
+    }
+  }
+}

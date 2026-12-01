@@ -1,0 +1,52 @@
+@use "../../../../../styles/abstracts/variables" as *;
+
+.request-matcher-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border-color);
+
+  .section-title {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    letter-spacing: 0.03rem;
+    margin: 0;
+  }
+
+  .inputs-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    @include respond-to(sm) {
+      flex-direction: column;
+    }
+
+    .method-select {
+      width: 120px;
+      height: 2.5rem;
+      background-color: var(--bg-default);
+
+      @include respond-to(sm) {
+        width: 100%;
+      }
+    }
+
+    .path-input {
+      height: 2.5rem;
+      background-color: var(--bg-default);
+      font-family: $font-landing-mono;
+      font-size: 0.9rem;
+
+      &::placeholder {
+        color: var(--text-muted);
+      }
+
+      &:hover, &:focus {
+        border-color: var(--primary-bg);
+      }
+    }
+  }
+}

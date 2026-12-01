@@ -1,0 +1,70 @@
+@use "../../../../../styles/abstracts/variables" as *;
+
+.overview-card {
+  background-color: var(--bg-paper);
+  border: 1px solid var(--border-color);
+  border-radius: $radius-lg;
+  padding: 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: box-shadow $transition-fast;
+
+  &:hover {
+    box-shadow: $shadow-sm;
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+
+    .icon-wrapper {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: $radius-md;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      &.primary {
+        background-color: var(--primary-icon-bg);
+        color: var(--primary-text);
+      }
+
+      &.info {
+        background-color: var(--info-bg);
+        color: var(--info-text);
+      }
+
+      &.error {
+        background-color: var(--error-bg);
+        color: var(--error-text);
+      }
+    }
+
+    .card-title {
+      font-size: 0.85rem;
+      color: var(--text-tertiary);
+      font-weight: 400;
+    }
+  }
+
+  .card-body {
+    display: flex;
+    flex-direction: column;
+
+    .card-value {
+      margin: 0;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .card-description {
+      margin: 0;
+      font-size: 0.73rem;
+      color: var(--text-tertiary);
+    }
+  }
+}

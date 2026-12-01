@@ -1,0 +1,117 @@
+@use "../../../../../styles/abstracts/variables" as *;
+
+.recent-activity-card {
+  background-color: var(--bg-paper);
+  border: 1px solid var(--border-color);
+  border-radius: $radius-lg;
+  overflow: hidden;
+
+  .loader-container {
+    min-height: 30vh !important;
+
+    .loading-text {
+      font-size: 1rem !important;
+    }
+  }
+
+  .card-header {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    h2 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .time-filter {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: var(--text-tertiary);
+      font-size: 0.7rem;
+    }
+  }
+
+  .no-activity-found {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.06rem;
+    height: 40vh;
+    padding: 1rem 1.5rem;
+  }
+
+  .activity-list {
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+    min-height: 10vh;
+    max-height: calc(50vh - 110px);
+
+    @include respond-to(sm) {
+      max-height: 100%;
+    }
+
+    .activity-item {
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-color);
+      transition: background-color $transition-fast;
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      &:hover {
+        background-color: var(--bg-hover);
+      }
+
+      .item-left {
+        display: flex;
+        align-items: center;
+        gap: 3rem;
+
+        @include respond-to(sm) {
+          gap: 1rem;
+        }
+
+        .request-info {
+          display: flex;
+          flex-direction: column;
+          gap: 0rem;
+
+          .path-text {
+            display: flex;
+            align-items: center;
+            gap: 0.2rem;
+            margin: 0;
+            font-size: 0.88rem;
+            font-family: $font-landing-mono;
+            color: var(--text-primary);
+            font-weight: 500;
+          }
+
+          .time-text {
+            margin: 0;
+            font-size: 0.73rem;
+            color: var(--text-tertiary);
+          }
+        }
+      }
+
+      .item-right {
+        .delay-text {
+          font-size: 0.8rem;
+          color: var(--text-tertiary);
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+@use "../../../styles/abstracts/variables" as *;
+
+.custom-button {
+  transition: all 0.2s ease-in-out;
+  font-weight: 500;
+
+  &.btn-hover-glow {
+    box-shadow: $shadow-sm;
+
+    &:hover {
+      box-shadow: $shadow-primary !important;
+    }
+  }
+
+  &.btn-always-glow {
+    box-shadow: $shadow-primary !important;
+  }
+}

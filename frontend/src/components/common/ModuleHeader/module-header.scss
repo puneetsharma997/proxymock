@@ -1,0 +1,64 @@
+@use "../../../styles/abstracts/variables" as *;
+
+.module-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  width: 100%;
+
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    .module-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 3.5rem;
+      height: 3.5rem;
+      border-radius: $radius-lg;
+
+      &.primary {
+        background-color: var(--primary-icon-bg);
+
+        .icon {
+          color: var(--primary-text);
+        }
+      }
+
+      &.danger {
+        background-color: var(--error-bg);
+
+        .icon {
+          color: var(--error-text);
+        }
+      }
+    }
+
+    .title {
+      display: flex;
+      flex-direction: column;
+
+      h1 {
+        margin: 0;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+
+      p {
+        margin: 0;
+        font-size: 0.9rem;
+        color: var(--text-tertiary);
+      }
+    }
+  }
+
+  .module-header-btn {
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 1.3rem 1.2rem;
+  }
+}
