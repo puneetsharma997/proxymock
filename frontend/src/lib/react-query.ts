@@ -5,8 +5,8 @@ import axios from "axios";
 export const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      // data is considered fresh for 5 minutes, preventing unnecessary background refetches
-      staleTime: 5 * 60 * 1000,
+      staleTime: 0,
+      refetchOnMount: "always",
 
       // retry only on server/network errors, skip retry on 4xx client errors
       retry: (failureCount, error) => {
