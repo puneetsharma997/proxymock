@@ -24,15 +24,15 @@ export class AuthPage {
     // Login Page
     this.loginEmailInput = page.getByPlaceholder("dev@example.com");
     this.loginPasswordInput = page.getByPlaceholder("••••••••");
-    this.loginSubmitButton = page.getByRole('button', { name: /Sign in to Dashboard/ });
-    this.signupLink = page.getByRole('link', { name: /Sign up/ });
+    this.loginSubmitButton = page.getByRole("button", { name: /Sign in to Dashboard/ });
+    this.signupLink = page.getByRole("link", { name: /Sign up/ });
 
     // Register Page
-    this.registerNameInput = page.getByPlaceholder('John Doe');
-    this.registerEmailInput = page.getByPlaceholder('dev@example.com');
-    this.registerPasswordInput = page.getByPlaceholder('Min. 8 characters');
-    this.registerSubmitButton = page.getByRole('button', { name: /Create Account/ });
-    this.loginLink = page.getByRole('link', { name: /Login to your account/ });
+    this.registerNameInput = page.getByPlaceholder("John Doe");
+    this.registerEmailInput = page.getByPlaceholder("dev@example.com");
+    this.registerPasswordInput = page.getByPlaceholder("Min. 8 characters");
+    this.registerSubmitButton = page.getByRole("button", { name: /Create Account/ });
+    this.loginLink = page.getByRole("link", { name: /Login to your account/ });
 
     this.errorMessage = page.getByText(/Invalid email or password|User already exists/i);
   }
@@ -58,7 +58,7 @@ export class AuthPage {
 
   // Register Actions
   async goToRegister() {
-    await this.page.goto('/signup');
+    await this.page.goto("/signup");
   }
 
   async fillRegisterForm(name: string, email: string, password: string) {

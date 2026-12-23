@@ -22,24 +22,24 @@ export class ProjectsPage {
     this.page = page;
 
     // Main Page Elements
-    this.heading = page.getByRole('heading', { name: 'Your Projects' });
-    this.createButton = page.getByRole('button', { name: 'Create New Project' });
-    this.searchBar = page.getByPlaceholder('Search projects by name...');
+    this.heading = page.getByRole("heading", { name: "Your Projects" });
+    this.createButton = page.getByRole("button", { name: "Create New Project" });
+    this.searchBar = page.getByPlaceholder("Search projects by name...");
     this.emptyStateText = page.getByText("You don't have any projects.");
-    this.errorMessage = page.getByText('Failed to load projects. Please try again later.');
-    this.projectCards = page.locator('.project-card');
+    this.errorMessage = page.getByText("Failed to load projects. Please try again later.");
+    this.projectCards = page.locator(".project-card");
 
     // Modal Elements
-    this.modal = page.locator('.new-project-modal');
-    this.modalNameInput = page.getByPlaceholder('e.g., E-commerce App, Food Delivery API');
-    this.modalDescInput = page.getByPlaceholder('What is this project about?');
-    this.modalCreateButton = page.locator('.create-btn');
-    this.modalCancelButton = page.locator('.cancel-btn');
+    this.modal = page.locator(".new-project-modal");
+    this.modalNameInput = page.getByPlaceholder("e.g., E-commerce App, Food Delivery API");
+    this.modalDescInput = page.getByPlaceholder("What is this project about?");
+    this.modalCreateButton = page.locator(".create-btn");
+    this.modalCancelButton = page.locator(".cancel-btn");
   }
 
   // Actions
   async goTo() {
-    await this.page.goto('/projects');
+    await this.page.goto("/projects");
   }
 
   async clickCreateButton() {
@@ -65,8 +65,8 @@ export class ProjectsPage {
 
   getProjectCardByName(name: string): Locator {
     // Finds the .project-card that contains the specific project name
-    return this.page.locator('.project-card').filter({
-      has: this.page.locator('.project-title', { hasText: name })
+    return this.page.locator(".project-card").filter({
+      has: this.page.locator(".project-title", { hasText: name })
     });
   }
 

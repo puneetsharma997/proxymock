@@ -38,6 +38,11 @@ export const mockGetLogsSuccess = {
   ]
 };
 
+export const mockGetRecentLogsEmpty = {
+  success: true,
+  data: []
+};
+
 // Get Logs Empty (No history yet)
 export const mockGetLogsEmpty = {
   success: true,

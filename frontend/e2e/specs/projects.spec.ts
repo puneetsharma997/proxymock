@@ -95,13 +95,13 @@ test.describe("Projects Page", () => {
     })
   });
 
-  test("should create a new project and update list", async ({ page }) => {
-    await page.route('**/api/v1/projects', async (route, request) => {
-      if (request.method() === 'POST') {
+  test("should create a new project successfully", async ({ page }) => {
+    await page.route("**/api/v1/projects*", async (route, request) => {
+      if (request.method() === "POST") {
         // return success for Create Project
         await route.fulfill({
           status: 201,
-          contentType: 'application/json',
+          contentType: "application/json",
           body: JSON.stringify(mockCreateProjectSuccess)
         });
       }
@@ -109,7 +109,7 @@ test.describe("Projects Page", () => {
         // return list for GET
         await route.fulfill({
           status: 200,
-          contentType: 'application/json',
+          contentType: "application/json",
           body: JSON.stringify(mockGetProjectsSuccess)
         });
       }
@@ -117,11 +117,11 @@ test.describe("Projects Page", () => {
 
     await projectsPage.goTo();
     await projectsPage.clickCreateButton();
-    await projectsPage.fillNewProjectForm('My New API', 'Testing the creation flow');
+    await projectsPage.fillNewProjectForm("My New API", "Testing the creation flow");
 
     // wait for the POST request to be sent (ensures API was actually called)
     const postRequestPromise = page.waitForRequest(request =>
-      request.url().includes('/api/v1/projects') && request.method() === 'POST'
+      request.url().includes("/api/v1/projects") && request.method() === "POST"
     );
 
     await projectsPage.clickModalCreateButton();

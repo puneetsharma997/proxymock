@@ -4,7 +4,7 @@ export const mockStatsSuccess = {
   data: {
     requestsToday: 4289,
     activeEndpoints: 12,
-    errorRate: 0.32
+    errorRate: 45.50
   }
 };
 
@@ -16,20 +16,4 @@ export const mockStatsNoActivity = {
     activeEndpoints: 0,
     errorRate: 0
   }
-};
-
-// Stats Success - High error rate scenario
-export const mockStatsHighErrorRate = {
-  success: true,
-  data: {
-    requestsToday: 1000,
-    activeEndpoints: 5,
-    errorRate: 45.50
-  }
-};
-
-// Stats Not Found (404)
-export const mockStatsNotFound = {
-  success: false,
-  message: "Project not found."
 };

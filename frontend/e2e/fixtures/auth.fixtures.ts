@@ -5,7 +5,7 @@ import { mockLoginSuccess } from "../mocks/auth.mock";
  * Injects fake auth state into localStorage.
  * This bypasses the login screen and makes the app think the user is logged in.
  */
-export async function injectAuthState(page: Page, targetUrl: string = '/projects') {
+export async function injectAuthState(page: Page, targetUrl: string = "/projects") {
   await page.goto(targetUrl);
 
   await page.evaluate((authData) => {
